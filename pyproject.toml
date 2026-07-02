@@ -1,0 +1,51 @@
+[project]
+name = "ovito-mcp"
+version = "0.2.0"
+description = "A headless, in-process OVITO MCP server: the molecular-dynamics analysis swiss-army-knife for GROMACS/LAMMPS trajectories, with a clathrate-hydrate cage suite."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "wjgoarxiv" }]
+keywords = ["mcp", "ovito", "molecular-dynamics", "gromacs", "lammps", "trajectory-analysis", "clathrate-hydrate", "visualization"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+# `ovito` (3.15+) provides the headless analysis+render engine and bundles numpy.
+# scipy powers the reused hydrate analysis layer (cKDTree neighbor search).
+dependencies = [
+    "ovito>=3.15",
+    "fastmcp>=3.4.0",
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/wjgoarxiv/ovito-mcp"
+Repository = "https://github.com/wjgoarxiv/ovito-mcp"
+Issues = "https://github.com/wjgoarxiv/ovito-mcp/issues"
+Changelog = "https://github.com/wjgoarxiv/ovito-mcp/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# Optional universal trajectory bridge (LAMMPS dump, AMBER NetCDF, ...). GPL-2.0 — lazily imported.
+md = ["MDAnalysis>=2.7"]
+dev = ["pytest>=8", "pytest-timeout>=2"]
+
+[project.scripts]
+ovito-mcp = "ovito_mcp.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ovito_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

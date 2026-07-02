@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Test / cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# PyMOL / render artifacts
+*.pse
+render_*.png
+/tmp_render/
+
+# OS
+.DS_Store
+demo/remotion/node_modules/
+demo/remotion/public/
+demo/remotion/out/
+demo_assets/
+demo/assets_frames/
+
+# internal dev/planning artifacts — not for the public repo (local paths + private-engine internals)
+plans/
+docs/IMPLEMENTATION_PLAN.md
+docs/VERIFIED_FINDINGS.md
+docs/CLAVISCAGE_PORTING_SPEC.md
+docs/GOLDEN_REFERENCES.md

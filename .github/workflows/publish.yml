@@ -1,0 +1,42 @@
+name: Publish
+
+# Cut a GitHub Release (tag vX.Y.Z, matching pyproject.toml + server.json) to publish:
+#   1) the package to PyPI (trusted publishing, no token), then
+#   2) the metadata to the official MCP Registry (GitHub OIDC, no secret).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  pypi:
+    name: Build + publish to PyPI
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write        # PyPI trusted publishing (configure the publisher on PyPI first)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  registry:
+    name: Publish to MCP Registry
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write        # GitHub OIDC -> mcp-publisher (namespace io.github.<owner>/*)
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" \
+            | tar xz mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/
+      - name: Wait for PyPI to index the new version
+        run: sleep 45
+      - name: Authenticate (GitHub OIDC) and publish
+        run: |
+          mcp-publisher login github-oidc
+          mcp-publisher publish

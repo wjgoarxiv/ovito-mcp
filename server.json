@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wjgoarxiv/ovito-mcp",
+  "title": "OVITO MCP",
+  "description": "Headless in-process OVITO MCP server for GROMACS/LAMMPS trajectory analysis, photorealistic rendering, and clathrate-hydrate cage analysis.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/wjgoarxiv/ovito-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/wjgoarxiv/ovito-mcp",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "ovito-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "OVITO_DATA_ROOT",
+          "description": "Optional allowlist directory; if set, all file paths must resolve inside it.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
