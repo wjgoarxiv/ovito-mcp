@@ -29,6 +29,10 @@ def _name_array(particles, key: str, override: dict | None = None):
     ids = np.asarray(prop[...])
     types = getattr(prop, "types", None)
     id2name = override or ({t.id: t.name for t in types} if types else None)
+
+    if ids.dtype.kind in ("U", "S", "O"):
+        return [v.decode() if isinstance(v, bytes) else str(v) for v in ids]
+
     if id2name is None:
         return [str(int(v)) for v in ids]
     return [id2name.get(int(v), str(int(v))) for v in ids]
